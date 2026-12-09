@@ -28,10 +28,15 @@ public class LegacyToolshopApiTest {
 
     @Test
     void test3() {
-        given()
-            .when().get("https://api.practicesoftwaretesting.com/products/" + firstProductId)
+        String productId = given()
+            .when().get("https://api.practicesoftwaretesting.com/products")
             .then().statusCode(200)
-            .body("id", equalTo(firstProductId));
+            .extract().path("data[0].id");
+
+        given()
+            .when().get("https://api.practicesoftwaretesting.com/products/" + productId)
+            .then().statusCode(200)
+            .body("id", equalTo(productId));
     }
 
     @Test
